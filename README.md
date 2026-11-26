@@ -28,25 +28,3 @@ In **Settings → Transcription**, choose Apple to transcribe on a supported Mac
 ./test.sh          # Automated tests
 ./build.sh --demo  # Demo with sample data, no credentials or microphone needed
 ```
-
-## Vocabulário e desempenho
-
-Em **Ajustes → Vocabulário personalizado**, escreva um nome, projeto, sigla ou expressão por linha. Edite ou apague a linha para alterar a lista. As mudanças entram na próxima captura. O modo Apple usa a lista no Mac. O modo GPT envia os termos como sugestões à OpenAI.
-
-Ative **Registrar tempos localmente** nos Ajustes para medir capturas reais. Faça uma captura, use Enter ou Esc e gere o relatório. Os registros do app guardam eventos e contagens, sem guardar áudio, texto ou credenciais.
-
-```sh
-python3 Benchmarks/report.py --app
-open Benchmarks/report.html
-```
-
-Para rodar a comparação com os seis WAVs sintéticos fixos em pt-BR, en-US e es-ES:
-
-```sh
-./benchmark.sh 2
-open Benchmarks/report.html
-```
-
-O benchmark requer macOS 26 ou posterior, Swift e Python 3. A primeira opção testa os modelos Apple já instalados. Use `./benchmark.sh 2 --download` para solicitar as vozes de reconhecimento faltantes. Com `OPENAI_API_KEY` já definida no ambiente, o mesmo comando mede GPT, os dois extratores e as três estratégias de prévia. Isso usa a API faturável. Use `./benchmark.sh 2 --openai-only` para rodar só a matriz da nuvem. O benchmark usa apenas os WAVs de teste e não cria tarefas no Things.
-
-Os WAVs versionados evitam variações da síntese entre máquinas. Para regenerar as amostras, use `python3 Benchmarks/prepare.py` com `say` e `ffmpeg`. Cada execução da matriz atualiza `Benchmarks/results.jsonl` e `Benchmarks/report.html`. O replay mede dados prontos. A visualização na janela é medida nas capturas reais.
